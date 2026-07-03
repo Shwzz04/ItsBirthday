@@ -1,0 +1,1946 @@
+/* Local fonts are now loaded via google-fonts.css in index.html */
+
+/* By Note — custom font */
+@font-face {
+    font-family: 'By Note';
+    src: url('./assets/fonts/By Note.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Silver Garden — custom heading font (drop .woff2 into assets/fonts/) */
+@font-face {
+    font-family: 'Silver Garden';
+    src: url('./assets/fonts/SilverGarden.woff2') format('woff2'),
+        url('./assets/fonts/SilverGarden.woff') format('woff'),
+        url('./assets/fonts/SilverGarden.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ============================================================
+   BIRTHDAY — PREMIUM INTERACTIVE WEBSITE
+   Complete CSS Stylesheet
+   ============================================================ */
+
+/* ============================================================
+   1. CSS VARIABLES
+   ============================================================ */
+
+:root {
+    /* Crimson family */
+    --crimson: #710014;
+    --crimson-light: #9a1b3a;
+    --crimson-dark: #4a000d;
+    --crimson-glow: rgba(113, 0, 20, 0.1);
+
+    /* Sand family */
+    --sand: #B38F6F;
+    --sand-light: #d4a574;
+    --sand-dark: #8b6b42;
+    --sand-glow: rgba(179, 143, 111, 0.2);
+
+    /* Pearl family */
+    --pearl: #F2F1ED;
+    --pearl-warm: #f5e6e8;
+
+    /* Blacks & background */
+    --black: #161616;
+    --bg: #F7F4F0;
+    --bg-subtle: #EDE9E3;
+
+    /* Text */
+    --text: #3a2a1a;
+    --text-light: #6b5c4e;
+    --text-muted: #8a7b6d;
+    --white: #ffffff;
+
+    /* Glass */
+    --glass-bg: rgba(255, 255, 255, 0.55);
+    --glass-border: rgba(179, 143, 111, 0.2);
+
+    /* Typography */
+    --font-display: 'Great Vibes', 'Playfair Display', Georgia, serif;
+    --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+    --font-ui: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --font-label: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+    --font-quote: 'Playfair Display', Georgia, serif;
+
+    /* Burgundy glass */
+    --burgundy: #6b1631;
+    --burgundy-glass: rgba(107, 22, 49, 0.12);
+    --burgundy-border: rgba(107, 22, 49, 0.18);
+
+    /* Easing */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+
+/* ============================================================
+   2. RESET & BASE
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" style="font-size:24px"><text y="24">🐵</text></svg>'), auto;
+}
+
+::selection {
+    background: var(--pearl-warm);
+    color: var(--crimson);
+}
+
+::-moz-selection {
+    background: var(--pearl-warm);
+    color: var(--crimson);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    font-family: var(--font-ui);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* ============================================================
+   3. PAGE SYSTEM
+   ============================================================ */
+
+.page {
+    position: fixed;
+    inset: 0;
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+    pointer-events: none;
+    z-index: 0;
+    overflow-y: auto;
+    transition:
+        opacity 0.8s var(--ease-out-expo),
+        transform 0.8s var(--ease-out-expo);
+}
+
+.page.active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    pointer-events: auto;
+    z-index: 1;
+}
+
+.page-inner {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    gap: 2rem;
+    position: relative;
+}
+
+.center-all {
+    text-align: center;
+}
+
+
+/* ============================================================
+   4. TYPOGRAPHY
+   ============================================================ */
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 12vw, 10rem);
+    width: 100%;
+    max-width: 80vw;
+    color: var(--crimson);
+    text-align: center;
+    letter-spacing: 2px;
+    line-height: 1.1;
+}
+
+.hero-subtitle {
+    font-family: var(--font-quote);
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--text-light);
+    text-align: center;
+    letter-spacing: 1px;
+    margin-top: -0.5rem;
+    opacity: 0;
+    animation: subtitle-fade-in 1s ease forwards;
+    animation-delay: 1.5s;
+}
+
+@keyframes subtitle-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 0.7;
+        transform: translateY(0);
+    }
+}
+
+/* ---- Landing Page Glass Container ---- */
+
+.landing-glass {
+    background: var(--burgundy-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--burgundy-border);
+    border-radius: 28px;
+    box-shadow:
+        0 8px 32px rgba(107, 22, 49, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    padding: 3rem 2.5rem;
+    width: calc(100% - 4rem);
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-title .letter {
+    display: inline-block;
+    opacity: 0;
+    animation: letter-float 0.6s var(--ease-out-expo) forwards;
+}
+
+.section-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--crimson);
+    text-align: center;
+    margin-bottom: 1rem;
+    text-shadow: none;
+    letter-spacing: 1px;
+}
+
+.splash-text {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 7vw, 4.5rem);
+    color: var(--crimson);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 1s var(--ease-out-expo);
+    text-shadow:
+        0 2px 15px var(--crimson-glow);
+    line-height: 1.3;
+}
+
+.splash-text.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.reveal-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+    color: var(--text);
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+    transition: all 0.8s var(--ease-out-expo);
+    text-align: center;
+    line-height: 1.6;
+}
+
+.reveal-text.visible {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+
+/* ============================================================
+   5. GLASS PANELS
+   ============================================================ */
+
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ============================================================
+   6. BUTTONS
+   ============================================================ */
+
+.btn {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 14px 40px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--sand-light);
+    outline-offset: 3px;
+}
+
+.glow-btn {
+    background: linear-gradient(135deg, var(--sand), var(--sand-dark));
+    color: var(--white);
+    font-weight: 600;
+    box-shadow: 0 4px 15px var(--sand-glow);
+    letter-spacing: 1px;
+}
+
+.glow-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(179, 143, 111, 0.5);
+}
+
+.glow-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 12px var(--sand-glow);
+}
+
+.glow-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.25),
+            transparent);
+    transition: none;
+    animation: none;
+}
+
+.glow-btn:hover::after {
+    animation: shimmer 0.8s ease forwards;
+}
+
+
+/* ============================================================
+   7. FAKE BUTTON (Page 1)
+   ============================================================ */
+
+.fake-btn-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    height: 80px;
+    margin-top: 1rem;
+}
+
+.fake-btn {
+    position: absolute;
+    font-family: var(--font-ui);
+    font-size: 1.3rem;
+    padding: 16px 50px;
+    background: linear-gradient(135deg, var(--sand-light), var(--sand));
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 700;
+    transition:
+        transform 0.4s var(--ease-out-expo),
+        box-shadow 0.4s var(--ease-out-expo);
+    box-shadow: 0 4px 15px var(--sand-glow);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    user-select: none;
+    -webkit-user-select: none;
+    z-index: 5;
+    outline: none;
+}
+
+.fake-btn:focus-visible {
+    outline: 2px solid var(--sand-light);
+    outline-offset: 3px;
+}
+
+.tease-msg {
+    font-family: var(--font-label);
+    font-style: italic;
+    color: var(--crimson-light);
+    font-size: 1.1rem;
+    min-height: 2em;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s ease;
+}
+
+.tease-msg.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ============================================================
+   8. TREASURE CHEST (Page 1)
+   ============================================================ */
+
+.chest-scene {
+    position: relative;
+    width: 220px;
+    height: 200px;
+    margin: 0 auto;
+    perspective: 600px;
+}
+
+.chest {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    animation: chest-float 4s ease-in-out infinite;
+}
+
+.chest:hover {
+    transform: scale(1.05);
+    filter: brightness(1.15);
+}
+
+.chest-glow-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(179, 143, 111, 0.15), transparent 70%);
+    animation: glow-pulse 3s ease-in-out infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ----- Chest Lid ----- */
+
+.chest-lid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transform-origin: bottom center;
+    transition: transform 0.8s var(--ease-out-expo);
+    z-index: 2;
+}
+
+.chest-lid.opened {
+    transform: rotateX(-130deg);
+}
+
+.lid-back {
+    display: none;
+}
+
+.lid-face {
+    width: 100%;
+    height: 50px;
+    background: linear-gradient(180deg, var(--sand-light) 0%, var(--sand) 40%, var(--sand-dark) 100%);
+    border-radius: 12px 12px 0 0;
+    border: 3px solid var(--sand-dark);
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+.lid-band {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: var(--sand-dark);
+    transform: translateY(-50%);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ----- Chest Box ----- */
+
+.chest-box {
+    position: relative;
+    margin-top: -3px;
+}
+
+.box-face {
+    width: 100%;
+    height: 90px;
+    background: linear-gradient(180deg, var(--sand) 0%, var(--sand-dark) 60%, #6b4f30 100%);
+    border: 3px solid var(--sand-dark);
+    border-radius: 0 0 8px 8px;
+    position: relative;
+    box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.box-band {
+    position: absolute;
+    top: 40%;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: var(--sand-dark);
+    transform: translateY(-50%);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.box-side {
+    display: none;
+}
+
+/* ----- Chest Lock ----- */
+
+.chest-lock {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    z-index: 3;
+}
+
+.lock-plate {
+    width: 28px;
+    height: 24px;
+    background: linear-gradient(180deg, var(--sand-light), var(--sand));
+    border: 2px solid var(--sand-dark);
+    border-radius: 6px;
+    position: relative;
+}
+
+.lock-keyhole {
+    width: 8px;
+    height: 8px;
+    background: var(--black);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -30%);
+}
+
+.lock-keyhole::after {
+    content: '';
+    width: 4px;
+    height: 8px;
+    background: var(--black);
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0 0 2px 2px;
+}
+
+/* ----- Chest Inner Glow ----- */
+
+.chest-inner-glow {
+    position: absolute;
+    top: 40px;
+    left: 10%;
+    width: 80%;
+    height: 0;
+    background: radial-gradient(ellipse, rgba(212, 165, 116, 0.8), var(--crimson-glow), transparent);
+    opacity: 0;
+    transition: all 0.8s ease;
+    border-radius: 50%;
+    filter: blur(10px);
+    pointer-events: none;
+}
+
+.chest.opened .chest-inner-glow {
+    height: 60px;
+    opacity: 1;
+}
+
+/* ----- Chest Sparkles ----- */
+
+.chest-sparkles {
+    position: absolute;
+    inset: -30px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--white);
+    border-radius: 50%;
+    box-shadow:
+        0 0 6px var(--sand-light),
+        0 0 12px rgba(179, 143, 111, 0.3);
+    animation: sparkle-float 2s ease-out forwards;
+    opacity: 0;
+}
+
+
+/* ============================================================
+   9. ROSE PETALS & DECORATIVE ELEMENTS
+   ============================================================ */
+
+.petals-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.petal {
+    position: fixed;
+    width: clamp(10px, 2vw, 18px);
+    height: clamp(14px, 3vw, 24px);
+    background: radial-gradient(ellipse at 30% 30%, var(--pearl-warm), rgba(245, 230, 232, 0.6));
+    border-radius: 80% 0 55% 50% / 55% 0 80% 50%;
+    opacity: 0.4;
+    pointer-events: none;
+    will-change: transform;
+    animation: petal-fall linear infinite;
+}
+
+
+/* ============================================================
+   10. CONFETTI
+   ============================================================ */
+
+.confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    overflow: hidden;
+}
+
+.confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    opacity: 0.9;
+    pointer-events: none;
+    animation: confetti-fall linear forwards;
+}
+
+
+/* ============================================================
+   11. DIALOGUE (Page 2)
+   ============================================================ */
+
+.dialogue-card {
+    max-width: 550px;
+    width: 90%;
+    padding: 2.5rem;
+    position: relative;
+}
+
+.dialogue-avatar {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    animation: avatar-bounce 2s ease-in-out infinite;
+    line-height: 1;
+}
+
+.dialogue-body {
+    text-align: center;
+}
+
+.typed-text {
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    color: var(--text);
+    line-height: 1.8;
+    min-height: 3rem;
+}
+
+.typed-text .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.2em;
+    background: var(--sand-light);
+    margin-left: 2px;
+    animation: blink-cursor 0.8s step-end infinite;
+    vertical-align: text-bottom;
+}
+
+.dialogue-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dialogue-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.dialogue-btn {
+    min-width: 120px;
+}
+
+.dialogue-input {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px 20px;
+    background: rgba(0, 0, 0, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.dialogue-input::placeholder {
+    color: rgba(58, 42, 26, 0.35);
+}
+
+.dialogue-input:focus {
+    border-color: var(--sand);
+    box-shadow: 0 0 0 3px rgba(179, 143, 111, 0.1);
+}
+
+.dialogue-response {
+    font-family: var(--font-label);
+    font-size: 1.1rem;
+    color: var(--crimson-light);
+    margin-top: 0.5rem;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: all 0.3s ease;
+}
+
+.dialogue-response.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dialogue-response.correct {
+    color: #5cb85c;
+}
+
+.dialogue-response.wrong {
+    color: var(--crimson-light);
+}
+
+
+/* ============================================================
+   12. TIMELINE PUZZLE (Page 3)
+   ============================================================ */
+
+.puzzle-intro {
+    text-align: center;
+    max-width: 600px;
+}
+
+.reveal-line {
+    display: inline;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    color: var(--text);
+    line-height: 2;
+}
+
+.puzzle-card-placeholder {
+    border-radius: 12px;
+    background: rgba(179, 143, 111, 0.06);
+    border: 2px dashed rgba(179, 143, 111, 0.15);
+    flex-shrink: 0;
+}
+
+.puzzle-label {
+    color: var(--sand-dark);
+    font-family: var(--font-label);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.puzzle-board {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 1rem;
+}
+
+.photo-bank {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    min-height: 180px;
+    padding: 1rem;
+    border: 2px dashed rgba(179, 143, 111, 0.2);
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.02);
+    width: 100%;
+    transition: border-color 0.3s ease;
+}
+
+.puzzle-card {
+    width: clamp(130px, 18vw, 220px);
+    aspect-ratio: 3 / 3.6;
+    background: #fff;
+    padding: 10px 10px 35px 10px;
+    border-radius: 4px;
+    cursor: grab;
+    position: relative;
+    transition: transform 0.3s var(--ease-out-expo),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    border: 2px solid transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+.puzzle-card:active,
+.puzzle-card.dragging {
+    cursor: grabbing;
+    transform: scale(1.08);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+    border-color: var(--sand-light);
+}
+
+.puzzle-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    border-radius: 2px;
+}
+
+.puzzle-card.wrong {
+    border-color: var(--crimson);
+    animation: card-shake 0.5s ease;
+}
+
+.puzzle-card.correct {
+    border-color: #5cb85c;
+    box-shadow: 0 0 15px rgba(92, 184, 92, 0.3);
+}
+
+.divider-arrow {
+    color: var(--sand-dark);
+    font-size: 0.85rem;
+    opacity: 0.5;
+    font-family: var(--font-body);
+    text-align: center;
+    letter-spacing: 2px;
+    padding: 0.25rem 0;
+}
+
+.timeline-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    min-height: 180px;
+    padding: 1rem;
+    width: 100%;
+}
+
+.timeline-slot {
+    width: clamp(130px, 18vw, 220px);
+    aspect-ratio: 3 / 3.6;
+    border: 2px dashed rgba(179, 143, 111, 0.4);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.3s ease;
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.timeline-slot .slot-num {
+    font-family: var(--font-label);
+    font-size: 1.5rem;
+    color: rgba(179, 143, 111, 0.2);
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.timeline-slot.drag-over {
+    border-color: var(--sand);
+    background: rgba(179, 143, 111, 0.08);
+    transform: scale(1.05);
+}
+
+.timeline-slot.occupied {
+    border-color: transparent;
+}
+
+.timeline-slot.occupied .slot-num {
+    display: none;
+}
+
+.puzzle-win {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.win-text {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--crimson);
+    animation: win-pop 0.6s var(--ease-out-back);
+    text-shadow: 0 0 15px var(--crimson-glow);
+}
+
+
+/* ============================================================
+   13. VIDEO PLAYER (Page 4)
+   ============================================================ */
+
+.cinema-container {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.cinema-screen {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+    border: 1px solid var(--glass-border);
+    background: var(--black);
+}
+
+.cinema-screen video {
+    width: 100%;
+    display: block;
+    border-radius: 16px;
+}
+
+.cinema-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: opacity 0.4s ease;
+    z-index: 2;
+    border-radius: 16px;
+}
+
+.cinema-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.play-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(179, 143, 111, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.play-circle:hover {
+    transform: scale(1.1);
+}
+
+.play-svg {
+    width: 28px;
+    height: 28px;
+    fill: var(--black);
+    margin-left: 3px;
+}
+
+.play-svg polygon {
+    fill: var(--black);
+}
+
+
+/* ============================================================
+   14. QUIZ (Page 5)
+   ============================================================ */
+
+.quiz-board {
+    max-width: 600px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.quiz-question {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.quiz-question .q-text {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.quiz-options {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.quiz-option {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px 20px;
+    border: 2px solid rgba(179, 143, 111, 0.2);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    outline: none;
+}
+
+.quiz-option:hover {
+    border-color: var(--sand);
+    background: rgba(179, 143, 111, 0.08);
+}
+
+.quiz-option:focus-visible {
+    outline: 2px solid var(--sand-light);
+    outline-offset: 2px;
+}
+
+.quiz-option.selected {
+    border-color: var(--sand);
+    background: rgba(179, 143, 111, 0.12);
+}
+
+.quiz-option.correct {
+    border-color: #5cb85c;
+    background: rgba(92, 184, 92, 0.12);
+    color: #5cb85c;
+}
+
+.quiz-option.wrong {
+    border-color: var(--crimson);
+    background: rgba(113, 0, 20, 0.12);
+    color: var(--crimson-light);
+}
+
+.quiz-option.disabled {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.quiz-outcome {
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.score-display {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--sand-dark);
+    text-shadow: 0 0 10px var(--sand-glow);
+}
+
+.outcome-text {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    color: var(--text);
+    line-height: 1.8;
+}
+
+.rasmalai-btns,
+.rasmalai-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: nowrap;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.quiz-score {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.score-label {
+    font-family: var(--font-label);
+    font-size: 1.3rem;
+    color: var(--text);
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.score-value {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--sand-dark);
+    font-weight: 700;
+    text-shadow: 0 0 10px var(--sand-glow);
+}
+
+.quiz-ending-line {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    color: var(--text);
+    line-height: 1.8;
+    text-align: center;
+}
+
+.rasmalai-btn {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, var(--sand), var(--sand-dark));
+    color: var(--white);
+    font-weight: 600;
+    box-shadow: 0 4px 15px var(--sand-glow);
+    letter-spacing: 1px;
+    outline: none;
+}
+
+.rasmalai-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(179, 143, 111, 0.5);
+}
+
+.rasmalai-btn:active {
+    transform: translateY(0);
+}
+
+.rasmalai-btn:focus-visible {
+    outline: 2px solid var(--sand-light);
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   15. FINAL PAGE
+   ============================================================ */
+
+.final-lines {
+    max-width: 650px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.final-line {
+    font-family: 'By Note', cursive;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: var(--text);
+    line-height: 2;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s var(--ease-out-expo);
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.final-line.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.final-sign-off {
+    text-align: center;
+    margin-top: 3rem;
+    opacity: 0;
+    transition: opacity 1s ease, transform 1s ease;
+    transform: translateY(20px);
+}
+
+.final-sign-off.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.heart-beat {
+    font-size: 3rem;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.sign-off-line {
+    font-family: 'By Note', cursive;
+    font-size: 1.8rem;
+    color: var(--sand-dark);
+    margin-top: 0.5rem;
+    line-height: 1.6;
+}
+
+.sign-off-name {
+    font-size: 2.2rem;
+    color: var(--crimson);
+    font-weight: 700;
+    margin-top: 0.25rem;
+    text-shadow: 0 0 10px var(--crimson-glow);
+}
+
+
+/* ============================================================
+   16. SCROLLBAR
+   ============================================================ */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(179, 143, 111, 0.2);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(179, 143, 111, 0.4);
+}
+
+
+/* ============================================================
+   DECORATIVE ELEMENTS
+   ============================================================ */
+
+.decor {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+    transition: opacity 0.8s ease;
+}
+
+.decor img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Position variants */
+.decor-top-left {
+    top: 2rem;
+    left: 1.5rem;
+}
+
+.decor-top-right {
+    top: 2rem;
+    right: 1.5rem;
+}
+
+.decor-bottom-left {
+    bottom: 2rem;
+    left: 1.5rem;
+}
+
+.decor-bottom-right {
+    bottom: 2rem;
+    right: 1.5rem;
+}
+
+.decor-bottom-center {
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Size variants */
+.decor-sm {
+    width: clamp(60px, 10vw, 100px);
+    height: auto;
+}
+
+.decor-md {
+    width: clamp(90px, 14vw, 150px);
+    height: auto;
+}
+
+.decor-lg {
+    width: clamp(120px, 18vw, 200px);
+    height: auto;
+}
+
+/* Float animation for decorative elements */
+.decor-float {
+    animation: decor-gentle-float 6s ease-in-out infinite;
+}
+
+.decor-float-alt {
+    animation: decor-gentle-float-alt 7s ease-in-out infinite;
+}
+
+.decor-tilt {
+    animation: decor-gentle-tilt 5s ease-in-out infinite;
+}
+
+@keyframes decor-gentle-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes decor-gentle-float-alt {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(3deg);
+    }
+}
+
+@keyframes decor-gentle-tilt {
+
+    0%,
+    100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+/* Responsive: smaller decorations on mobile */
+@media (max-width: 768px) {
+    .decor {
+        opacity: 0.35;
+    }
+
+    .decor-sm {
+        width: clamp(40px, 8vw, 70px);
+    }
+
+    .decor-md {
+        width: clamp(60px, 10vw, 100px);
+    }
+
+    .decor-lg {
+        width: clamp(80px, 12vw, 130px);
+    }
+
+    .decor-top-left,
+    .decor-top-right {
+        top: 1rem;
+    }
+
+    .decor-bottom-left,
+    .decor-bottom-right {
+        bottom: 1rem;
+    }
+
+    .decor-top-left,
+    .decor-bottom-left {
+        left: 0.5rem;
+    }
+
+    .decor-top-right,
+    .decor-bottom-right {
+        right: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .decor {
+        opacity: 0.25;
+    }
+
+    .decor-sm {
+        width: clamp(35px, 7vw, 55px);
+    }
+
+    .decor-md {
+        width: clamp(50px, 9vw, 80px);
+    }
+
+    .decor-lg {
+        width: clamp(65px, 11vw, 100px);
+    }
+}
+
+
+/* ============================================================
+   17. RESPONSIVE — TABLET (max-width: 768px)
+   ============================================================ */
+
+@media (max-width: 768px) {
+    .page-inner {
+        padding: 1.5rem;
+        gap: 1.5rem;
+    }
+
+    .hero-title {
+        letter-spacing: 1px;
+    }
+
+    .puzzle-card,
+    .timeline-slot {
+        width: 80px;
+    }
+
+    .dialogue-card {
+        padding: 1.5rem;
+    }
+
+    .typed-text {
+        font-size: 1.1rem;
+    }
+
+    .quiz-question {
+        padding: 1.2rem;
+    }
+
+    .quiz-question .q-text {
+        font-size: 1.05rem;
+    }
+
+    .win-text {
+        font-size: 2rem;
+    }
+
+    .score-display {
+        font-size: 2rem;
+    }
+
+    .cinema-container {
+        max-width: 100%;
+    }
+
+    .play-circle {
+        width: 60px;
+        height: 60px;
+    }
+
+    .play-svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .chest-scene {
+        width: 180px;
+        height: 170px;
+    }
+
+    .chest-glow-pulse {
+        width: 200px;
+        height: 200px;
+    }
+
+    .fake-btn {
+        font-size: 1.1rem;
+        padding: 14px 40px;
+    }
+
+    .final-sign-off {
+        margin-top: 2rem;
+    }
+
+    .sign-off-name {
+        font-size: 1.3rem;
+    }
+
+    .photo-bank {
+        min-height: 140px;
+    }
+
+    .timeline-row {
+        min-height: 140px;
+    }
+}
+
+
+/* ============================================================
+   18. RESPONSIVE — MOBILE (max-width: 480px)
+   ============================================================ */
+
+@media (max-width: 480px) {
+    .page-inner {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .puzzle-card,
+    .timeline-slot {
+        width: 65px;
+    }
+
+    .quiz-options {
+        flex-direction: column;
+    }
+
+    .quiz-option {
+        min-width: 100%;
+    }
+
+    .hero-title {
+        letter-spacing: 0.5px;
+    }
+
+    .section-heading {
+        margin-bottom: 0.75rem;
+    }
+
+    .dialogue-card {
+        padding: 1.2rem;
+        width: 95%;
+    }
+
+    .dialogue-avatar {
+        font-size: 2.5rem;
+    }
+
+    .typed-text {
+        font-size: 1rem;
+        min-height: 2.5rem;
+    }
+
+    .dialogue-input {
+        padding: 10px 16px;
+        font-size: 0.95rem;
+    }
+
+    .btn {
+        font-size: 1rem;
+        padding: 12px 32px;
+    }
+
+    .fake-btn {
+        font-size: 1rem;
+        padding: 12px 35px;
+        letter-spacing: 1px;
+    }
+
+    .fake-btn-wrapper {
+        height: 65px;
+    }
+
+    .tease-msg {
+        font-size: 0.95rem;
+    }
+
+    .chest-scene {
+        width: 160px;
+        height: 150px;
+    }
+
+    .lid-face {
+        height: 40px;
+    }
+
+    .box-face {
+        height: 75px;
+    }
+
+    .chest-glow-pulse {
+        width: 170px;
+        height: 170px;
+    }
+
+    .cinema-container {
+        max-width: 100%;
+    }
+
+    .play-circle {
+        width: 55px;
+        height: 55px;
+    }
+
+    .play-svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .puzzle-label {
+        font-size: 0.9rem;
+    }
+
+    .divider-arrow {
+        font-size: 0.75rem;
+    }
+
+    .photo-bank {
+        gap: 8px;
+        padding: 0.75rem;
+        min-height: 120px;
+    }
+
+    .timeline-row {
+        gap: 8px;
+        min-height: 120px;
+    }
+
+    .win-text {
+        font-size: 1.8rem;
+    }
+
+    .score-display {
+        font-size: 1.8rem;
+    }
+
+    .outcome-text {
+        font-size: 1rem;
+    }
+
+    .rasmalai-btns {
+        gap: 0.75rem;
+    }
+
+    .rasmalai-btn {
+        font-size: 1rem;
+        padding: 12px 32px;
+    }
+
+    .final-lines {
+        padding: 1rem 0;
+    }
+
+    .final-line {
+        margin-bottom: 0.25rem;
+    }
+
+    .sign-off-line {
+        font-size: 1rem;
+    }
+
+    .sign-off-name {
+        font-size: 1.2rem;
+    }
+
+    .heart-beat {
+        font-size: 2.5rem;
+    }
+
+    .timeline-slot .slot-num {
+        font-size: 1.2rem;
+    }
+}
+
+
+/* ============================================================
+   19. KEYFRAME ANIMATIONS
+   ============================================================ */
+
+@keyframes chest-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        opacity: 0.7;
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+}
+
+@keyframes sparkle-float {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-80px) scale(0);
+    }
+}
+
+@keyframes letter-float {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) rotateZ(-5deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotateZ(0deg);
+    }
+}
+
+@keyframes blink-cursor {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes avatar-bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes card-shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-8px);
+    }
+
+    40% {
+        transform: translateX(8px);
+    }
+
+    60% {
+        transform: translateX(-5px);
+    }
+
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes confetti-fall {
+    0% {
+        opacity: 1;
+        transform: translateY(-10vh) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.15);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes win-pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fade-in-up {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+@keyframes petal-fall {
+    0% {
+        opacity: 0.6;
+        transform: translateY(-5vh) rotate(0deg) translateX(0);
+    }
+
+    25% {
+        transform: translateY(25vh) rotate(90deg) translateX(20px);
+    }
+
+    50% {
+        transform: translateY(50vh) rotate(180deg) translateX(-15px);
+    }
+
+    75% {
+        transform: translateY(75vh) rotate(270deg) translateX(25px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(105vh) rotate(360deg) translateX(-10px);
+    }
+}
+
+
+/* ============================================================
+   20. ACCESSIBILITY — REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .page {
+        transition: opacity 0.2s ease;
+    }
+
+    .chest {
+        animation: none;
+    }
+
+    .chest-glow-pulse {
+        animation: none;
+        opacity: 0.5;
+    }
+
+    .heart-beat {
+        animation: none;
+    }
+
+    .dialogue-avatar {
+        animation: none;
+    }
+
+    .petal {
+        animation: none;
+        display: none;
+    }
+
+    .confetti-piece {
+        animation: none;
+        display: none;
+    }
+}

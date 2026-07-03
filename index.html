@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="A special birthday surprise just for you ❤️">
+    <title>Happy Birthday 🌹</title>
+    <link rel="stylesheet" href="google-fonts.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== GLOBAL PARTICLE LAYERS ===== -->
+    <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+    <!-- ===== PAGE 1 — TREASURE CHEST ===== -->
+    <section class="page active" id="pageChest" aria-label="Birthday greeting">
+        <div class="page-inner">
+            <img src="./assets/images/cat.png" alt="" class="decor decor-bottom-right decor-lg decor-float" aria-hidden="true">
+            <img src="./assets/images/hb_text.png" alt="" class="decor decor-top-left decor-md decor-tilt" aria-hidden="true" style="opacity:0.4">
+            <div class="landing-glass">
+                <h1 class="hero-title" id="heroTitle"></h1>
+                <p class="hero-subtitle">chudaill</p>
+    
+                <div class="chest-scene">
+                    <div class="chest-sparkles" id="chestSparkles" aria-hidden="true"></div>
+                    <div class="chest-glow-pulse" aria-hidden="true"></div>
+                    <div class="chest" id="chest" role="button" tabindex="0"
+                         aria-label="Click to open the treasure chest">
+                        <div class="chest-lid" id="chestLid" style="display: none;"></div>
+                        <img src="./assets/images/gift_box.png" alt="Gift Box" style="width: 100%; height: auto; position: relative; z-index: 5; object-fit: contain;" />
+                    </div>
+                </div>
+    
+                <div class="fake-btn-wrapper" id="fakeBtnWrapper">
+                    <button class="fake-btn" id="fakeBtn">Open</button>
+                </div>
+                <p class="tease-msg" id="teaseMsg" aria-live="polite"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PAGE 2 — DIALOGUE ===== -->
+    <section class="page" id="pageDialogue" aria-label="Dialogue">
+        <div class="page-inner">
+            <img src="./assets/images/white_tulips.png" alt="" class="decor decor-top-right decor-md decor-float" aria-hidden="true">
+            <img src="./assets/images/msg_bubble.png" alt="" class="decor decor-bottom-left decor-sm decor-float-alt" aria-hidden="true">
+            <div class="dialogue-card glass" id="dialogueCard">
+                <div class="dialogue-avatar" aria-hidden="true">💝</div>
+                <div class="dialogue-body">
+                    <p class="typed-text" id="typedText"></p>
+                    <div class="dialogue-actions" id="dialogueActions"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PAGE 3 — TIMELINE PUZZLE ===== -->
+    <section class="page" id="pagePuzzle" aria-label="Memory puzzle">
+        <div class="page-inner">
+            <img src="./assets/images/pink_tulips.png" alt="" class="decor decor-bottom-left decor-md decor-float" aria-hidden="true">
+            <img src="./assets/images/cat.png" alt="" class="decor decor-top-right decor-sm decor-float-alt" aria-hidden="true">
+            <div class="puzzle-intro" id="puzzleIntro">
+                <p class="reveal-text" id="puzzleIntroText"></p>
+                <button class="btn glow-btn" id="startPuzzleBtn">Let's Go!</button>
+            </div>
+
+            <div class="puzzle-board" id="puzzleBoard" style="display:none;">
+                <p class="puzzle-label">Arrange the memories in chronological order</p>
+                <div class="photo-bank" id="photoBank"></div>
+                <div class="divider-arrow" aria-hidden="true">
+                    <span>▼ Drop into timeline ▼</span>
+                </div>
+                <div class="timeline-row" id="timelineRow"></div>
+                <button class="btn glow-btn" id="checkBtn">Check Order</button>
+            </div>
+
+            <div class="puzzle-win" id="puzzleWin" style="display:none;">
+                <h2 class="win-text">🎉 Perfect! 🎉</h2>
+                <button class="btn glow-btn" id="puzzleNextBtn">Continue</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PAGE 4 — VIDEO ===== -->
+    <section class="page" id="pageVideo" aria-label="Video gift">
+        <div class="page-inner">
+            <img src="./assets/images/white_tulips.png" alt="" class="decor decor-bottom-right decor-md decor-float-alt" aria-hidden="true">
+            <img src="./assets/images/hb_text.png" alt="" class="decor decor-top-left decor-sm decor-tilt" aria-hidden="true" style="opacity:0.35">
+            <h2 class="section-heading" id="videoHeading"></h2>
+            <div class="cinema-container">
+                <div class="cinema-screen" id="cinemaScreen">
+                    <video id="giftVideo" preload="metadata" controls playsinline>
+                        <source src="./assets/videos/videoFile.mp4" type="video/mp4">
+                    </video>
+                    <div class="cinema-overlay" id="cinemaOverlay" role="button"
+                         tabindex="0" aria-label="Play video">
+                        <div class="play-circle">
+                            <svg viewBox="0 0 24 24" class="play-svg">
+                                <polygon points="6,3 20,12 6,21" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn glow-btn" id="videoNextBtn">Continue</button>
+        </div>
+    </section>
+
+    <!-- ===== PAGE 5 — QUIZ ===== -->
+    <section class="page" id="pageQuiz" aria-label="Fun quiz">
+        <div class="page-inner">
+            <img src="./assets/images/pink_tulips.png" alt="" class="decor decor-top-right decor-md decor-float" aria-hidden="true">
+            <img src="./assets/images/msg_bubble.png" alt="" class="decor decor-bottom-left decor-sm decor-float-alt" aria-hidden="true">
+            <h2 class="section-heading" id="quizHeading"></h2>
+            <div class="quiz-board" id="quizBoard"></div>
+            <div class="quiz-outcome" id="quizOutcome" style="display:none;"></div>
+        </div>
+    </section>
+
+    <!-- ===== TRANSITION PAGE ===== -->
+    <section class="page" id="pageTransition" aria-label="Transition">
+        <div class="page-inner center-all">
+            <img src="./assets/images/cat.png" alt="" class="decor decor-bottom-center decor-md decor-float" aria-hidden="true">
+            <img src="./assets/images/white_tulips.png" alt="" class="decor decor-top-right decor-sm decor-float-alt" aria-hidden="true">
+            <h2 class="splash-text" id="splashText"></h2>
+        </div>
+    </section>
+
+    <!-- ===== FINAL PAGE ===== -->
+    <section class="page" id="pageFinal" aria-label="Final message">
+        <div class="page-inner">
+            <img src="./assets/images/pink_tulips.png" alt="" class="decor decor-top-left decor-md decor-float" aria-hidden="true">
+            <img src="./assets/images/white_tulips.png" alt="" class="decor decor-bottom-right decor-md decor-float-alt" aria-hidden="true">
+            <img src="./assets/images/msg_bubble.png" alt="" class="decor decor-top-right decor-sm decor-tilt" aria-hidden="true">
+            <div class="final-lines" id="finalLines"></div>
+            <div class="final-sign-off">
+                <div class="heart-beat" aria-hidden="true">❤️</div>
+                <p class="sign-off-line">Made with lots of love.</p>
+                <p class="sign-off-line sign-off-name">Happy Birthday Motii.</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
